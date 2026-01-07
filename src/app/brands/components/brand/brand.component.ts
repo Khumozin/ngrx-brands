@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { select, Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
@@ -8,22 +8,23 @@ import { BrandService } from '../../services/brand.service';
 import { loadBrand } from '../../store/brand.actions';
 import { BrandState } from '../../store/brand.reducer';
 import { selectedBrand } from '../../store/brand.selectors';
+import { MatButton } from '@angular/material/button';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
-  selector: 'app-brand',
-  templateUrl: './brand.component.html',
-  styleUrls: ['./brand.component.scss']
+    selector: 'app-brand',
+    templateUrl: './brand.component.html',
+    styleUrls: ['./brand.component.scss'],
+    imports: [MatButton, AsyncPipe]
 })
 export class BrandComponent implements OnInit {
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private brandService = inject(BrandService);
+  private store = inject<Store<BrandState>>(Store);
+
 
   brand$: Observable<Brand>;
-
-  constructor(
-    private router: Router,
-    private route: ActivatedRoute,
-    private brandService: BrandService,
-    private store: Store<BrandState>
-  ) { }
 
   ngOnInit(): void {
     this.loadBrand();

@@ -1,20 +1,20 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { HomeComponent } from './shared/components/home/home.component';
+
 
 
 const routes: Routes = [
-  { path: '', component: HomeComponent },
+  { path: '', loadComponent: () => import('./shared/components/home/home.component').then(m => m.HomeComponent) },
   {
     path: 'brand',
-    loadChildren: '../app/brands/brands.module#BrandsModule'
+    loadChildren: () => import('../app/brands/brands.module').then(m => m.BrandsModule)
   },
-  { path: '', component: HomeComponent }
+  { path: '', loadComponent: () => import('./shared/components/home/home.component').then(m => m.HomeComponent) }
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, {})],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

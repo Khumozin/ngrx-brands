@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
@@ -9,6 +9,10 @@ import * as fromBrandActions from './brand.actions';
 
 @Injectable()
 export class BrandEffects {
+  private actions$ = inject(Actions);
+  private router = inject(Router);
+  private brandService = inject(BrandService);
+
 
   createBrand$ = createEffect(() =>
     this.actions$.pipe(
@@ -75,9 +79,9 @@ export class BrandEffects {
     )
   );
 
-  constructor(
-    private actions$: Actions,
-    private router: Router,
-    private brandService: BrandService) { }
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
+
+  constructor() { }
 
 }

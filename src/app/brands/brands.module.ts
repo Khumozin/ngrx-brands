@@ -7,6 +7,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 import { BrandsRoutingModule } from './brands-routing.module';
 import { BrandAddComponent } from './components/brand-add/brand-add.component';
@@ -19,30 +20,29 @@ import { EffectsModule } from '@ngrx/effects';
 import { BrandEffects } from './store/brand.effects';
 
 @NgModule({
-  declarations: [
-    BrandComponent,
-    BrandAddComponent,
-    BrandEditComponent,
-    BrandListComponent
-  ],
-  imports: [
-    CommonModule,
-    BrandsRoutingModule,
-    ReactiveFormsModule,
-    MatTableModule,
-    MatInputModule,
-    MatButtonModule,
-    MatProgressSpinnerModule,
-    MatMenuModule,
-    MatSnackBarModule,
-    StoreModule.forFeature(fromBrand.brandsFeatureKey, fromBrand.reducer),
-    EffectsModule.forFeature([BrandEffects])
-  ],
-  exports: [
-    BrandComponent,
-    BrandAddComponent,
-    BrandEditComponent,
-    BrandListComponent
-  ]
+    imports: [
+        CommonModule,
+        BrandsRoutingModule,
+        ReactiveFormsModule,
+        MatTableModule,
+        MatInputModule,
+        MatFormFieldModule,
+        MatButtonModule,
+        MatProgressSpinnerModule,
+        MatMenuModule,
+        MatSnackBarModule,
+        StoreModule.forFeature(fromBrand.brandsFeatureKey, fromBrand.reducer),
+        EffectsModule.forFeature([BrandEffects]),
+        BrandComponent,
+        BrandAddComponent,
+        BrandEditComponent,
+        BrandListComponent
+    ],
+    exports: [
+        BrandComponent,
+        BrandAddComponent,
+        BrandEditComponent,
+        BrandListComponent
+    ]
 })
 export class BrandsModule { }

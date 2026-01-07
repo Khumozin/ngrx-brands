@@ -1,16 +1,16 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { BrandAddComponent } from './components/brand-add/brand-add.component';
-import { BrandEditComponent } from './components/brand-edit/brand-edit.component';
-import { BrandListComponent } from './components/brand-list/brand-list.component';
-import { BrandComponent } from './components/brand/brand.component';
+
+
+
+
 
 const routes: Routes = [
-    { path: 'list', component: BrandListComponent },
-    { path: 'add', component: BrandAddComponent },
-    { path: 'edit/:id', component: BrandEditComponent },
-    { path: 'get/:id', component: BrandComponent }
+    { path: 'list', loadComponent: () => import('./components/brand-list/brand-list.component').then(m => m.BrandListComponent) },
+    { path: 'add', loadComponent: () => import('./components/brand-add/brand-add.component').then(m => m.BrandAddComponent) },
+    { path: 'edit/:id', loadComponent: () => import('./components/brand-edit/brand-edit.component').then(m => m.BrandEditComponent) },
+    { path: 'get/:id', loadComponent: () => import('./components/brand/brand.component').then(m => m.BrandComponent) }
 ];
 
 @NgModule({

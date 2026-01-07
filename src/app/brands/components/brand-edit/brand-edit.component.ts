@@ -1,29 +1,34 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Update } from '@ngrx/entity';
-import { select, Store } from '@ngrx/store';
-import { Subscription } from 'rxjs';
+import { Component, OnDestroy, OnInit, inject } from "@angular/core";
+import {
+  UntypedFormControl,
+  UntypedFormGroup,
+  Validators,
+  ReactiveFormsModule,
+} from "@angular/forms";
+import { Update } from "@ngrx/entity";
+import { select, Store } from "@ngrx/store";
+import { Subscription } from "rxjs";
 
-import { Brand } from '../../models/brand.model';
-import { updateBrand } from '../../store/brand.actions';
-import { BrandState } from '../../store/brand.reducer';
-import { selectedBrand } from '../../store/brand.selectors';
+import { Brand } from "../../models/brand.model";
+import { updateBrand } from "../../store/brand.actions";
+import { BrandState } from "../../store/brand.reducer";
+import { selectedBrand } from "../../store/brand.selectors";
+import { MatFormField, MatLabel, MatInput } from "@angular/material/input";
+import { MatButton } from "@angular/material/button";
 
 @Component({
-  selector: 'app-brand-edit',
-  templateUrl: './brand-edit.component.html',
-  styleUrls: ['./brand-edit.component.scss']
+  selector: "app-brand-edit",
+  templateUrl: "./brand-edit.component.html",
+  styleUrls: ["./brand-edit.component.scss"],
+  imports: [ReactiveFormsModule, MatFormField, MatLabel, MatInput, MatButton],
 })
 export class BrandEditComponent implements OnInit, OnDestroy {
+  private store = inject<Store<BrandState>>(Store);
 
-  form: FormGroup;
+  form: UntypedFormGroup;
   brand: Brand;
   isLoading: boolean = true;
   brandSub: Subscription;
-
-  constructor(
-    private store: Store<BrandState>
-  ) { }
 
   ngOnInit(): void {
     this.generateForm();
@@ -37,9 +42,9 @@ export class BrandEditComponent implements OnInit, OnDestroy {
   }
 
   generateForm() {
-    this.form = new FormGroup({
-      'Name': new FormControl(null, Validators.required),
-      'Description': new FormControl(null, Validators.required)
+    this.form = new UntypedFormGroup({
+      Name: new UntypedFormControl(null, Validators.required),
+      Description: new UntypedFormControl(null, Validators.required),
     });
   }
 
@@ -51,20 +56,18 @@ export class BrandEditComponent implements OnInit, OnDestroy {
 
       const changes: Update<Brand> = {
         id: this.brand.ID,
-        changes: this.brand
-      }
+        changes: this.brand,
+      };
 
       this.store.dispatch(updateBrand({ brand: changes }));
     }
   }
 
   getBrand(): void {
-    this.brandSub = this.store.pipe(select(selectedBrand))
-      .subscribe(ii => {
-        this.brand = Object.assign(new Brand(), ii);
-        this.form.controls['Name'].patchValue(ii.Name);
-        this.form.controls['Description'].patchValue(ii.Description);
-      });
+    this.brandSub = this.store.pipe(select(selectedBrand)).subscribe((ii) => {
+      this.brand = Object.assign(new Brand(), ii);
+      this.form.controls["Name"].patchValue(ii.Name);
+      this.form.controls["Description"].patchValue(ii.Description);
+    });
   }
-
 }
