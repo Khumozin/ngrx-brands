@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, inject } from "@angular/core";
+import { Component, OnInit, inject, viewChild } from "@angular/core";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import {
   MatTable,
@@ -51,7 +51,7 @@ export class BrandListComponent implements OnInit {
   private snackBar = inject(MatSnackBar);
   private store = inject<Store<BrandState>>(Store);
 
-  @ViewChild(MatTable) table: MatTable<any>;
+  readonly table = viewChild(MatTable);
 
   displayedColumns: string[] = [
     "Name",
