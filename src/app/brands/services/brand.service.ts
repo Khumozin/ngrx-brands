@@ -1,25 +1,24 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import { environment } from 'src/environments/environment';
+import { HttpClient } from "@angular/common/http";
+import { Injectable, inject } from "@angular/core";
+import { Observable } from "rxjs";
+import { environment } from "src/environments/environment";
 
-import { Brand } from '../models/brand.model';
+import { Brand } from "../models/brand.model";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class BrandService {
+  private http = inject(HttpClient);
 
-  private readonly baseUrl: string = environment.api + '/brands';
-
-  constructor(private http: HttpClient) { }
+  private readonly baseUrl: string = environment.api + "/brands";
 
   createBrand(brand: Brand): Observable<Brand> {
     return this.http.post<Brand>(`${this.baseUrl}/add`, brand);
   }
 
   getBrands(): Observable<Brand[]> {
-    return this.http.get<Brand[]>(`${this.baseUrl}/get`)
+    return this.http.get<Brand[]>(`${this.baseUrl}/get`);
   }
 
   getBrandByID(id: string): Observable<Brand> {
@@ -33,5 +32,4 @@ export class BrandService {
   deleteBrand(id: string): Observable<string> {
     return this.http.delete<string>(`${this.baseUrl}/delete/${id}`);
   }
-
 }
