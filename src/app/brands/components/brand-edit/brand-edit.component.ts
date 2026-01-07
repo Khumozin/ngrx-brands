@@ -10,9 +10,10 @@ import { BrandState } from '../../store/brand.reducer';
 import { selectedBrand } from '../../store/brand.selectors';
 
 @Component({
-  selector: 'app-brand-edit',
-  templateUrl: './brand-edit.component.html',
-  styleUrls: ['./brand-edit.component.scss']
+    selector: 'app-brand-edit',
+    templateUrl: './brand-edit.component.html',
+    styleUrls: ['./brand-edit.component.scss'],
+    standalone: false
 })
 export class BrandEditComponent implements OnInit, OnDestroy {
 

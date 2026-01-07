@@ -12,9 +12,10 @@ import { BrandState } from '../../store/brand.reducer';
 import { selectBrands } from '../../store/brand.selectors';
 
 @Component({
-  selector: 'app-brand-list',
-  templateUrl: './brand-list.component.html',
-  styleUrls: ['./brand-list.component.scss']
+    selector: 'app-brand-list',
+    templateUrl: './brand-list.component.html',
+    styleUrls: ['./brand-list.component.scss'],
+    standalone: false
 })
 export class BrandListComponent implements OnInit {
 
