@@ -8,7 +8,7 @@ const routes: Routes = [
   { path: '', component: HomeComponent },
   {
     path: 'brand',
-    loadChildren: '../app/brands/brands.module#BrandsModule'
+    loadChildren: () => import('../app/brands/brands.module').then(m => m.BrandsModule)
   },
   { path: '', component: HomeComponent }
 ];
