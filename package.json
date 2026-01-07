@@ -29,7 +29,7 @@
     "firebase": "^7.13.1",
     "rxjs": "~6.5.4",
     "tslib": "^2.0.0",
-    "zone.js": "~0.11.4"
+    "zone.js": "^0.13.3"
   },
   "devDependencies": {
     "@angular-devkit/architect": "^0.1502.11",
