@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Update } from '@ngrx/entity';
 import { select, Store } from '@ngrx/store';
 import { Subscription } from 'rxjs';
@@ -16,7 +16,7 @@ import { selectedBrand } from '../../store/brand.selectors';
 })
 export class BrandEditComponent implements OnInit, OnDestroy {
 
-  form: FormGroup;
+  form: UntypedFormGroup;
   brand: Brand;
   isLoading: boolean = true;
   brandSub: Subscription;
@@ -37,9 +37,9 @@ export class BrandEditComponent implements OnInit, OnDestroy {
   }
 
   generateForm() {
-    this.form = new FormGroup({
-      'Name': new FormControl(null, Validators.required),
-      'Description': new FormControl(null, Validators.required)
+    this.form = new UntypedFormGroup({
+      'Name': new UntypedFormControl(null, Validators.required),
+      'Description': new UntypedFormControl(null, Validators.required)
     });
   }
 

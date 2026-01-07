@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
 
 import { BrandService } from '../../services/brand.service';
@@ -13,7 +13,7 @@ import { BrandState } from '../../store/brand.reducer';
 })
 export class BrandAddComponent implements OnInit {
 
-  form: FormGroup;
+  form: UntypedFormGroup;
 
   constructor(
     private brandService: BrandService,
@@ -25,9 +25,9 @@ export class BrandAddComponent implements OnInit {
   }
 
   generateForm() {
-    this.form = new FormGroup({
-      'Name': new FormControl(null, Validators.required),
-      'Description': new FormControl(null, Validators.required)
+    this.form = new UntypedFormGroup({
+      'Name': new UntypedFormControl(null, Validators.required),
+      'Description': new UntypedFormControl(null, Validators.required)
     });
   }
 
