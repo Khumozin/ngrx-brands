@@ -1,4 +1,4 @@
-import { enableProdMode, importProvidersFrom } from '@angular/core';
+import { enableProdMode, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 
 
@@ -20,7 +20,7 @@ if (environment.production) {
 
 bootstrapApplication(AppComponent, {
     providers: [
-        importProvidersFrom(BrowserModule, AppRoutingModule, BrandsModule, StoreModule.forRoot(reducers, {
+        provideZoneChangeDetection(),importProvidersFrom(BrowserModule, AppRoutingModule, BrandsModule, StoreModule.forRoot(reducers, {
             metaReducers
         }), StoreDevtoolsModule.instrument({ maxAge: 25, logOnly: environment.production }), EffectsModule.forRoot([])),
         provideHttpClient(withInterceptorsFromDi()),
