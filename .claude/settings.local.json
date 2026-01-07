@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx @angular/cli@10 update:*)",
+      "Bash(node --version:*)",
+      "Bash(ng update:*)",
+      "Bash(npm install:*)",
+      "Bash(ng build:*)",
+      "Bash(ng version:*)"
+    ]
+  }
+}
