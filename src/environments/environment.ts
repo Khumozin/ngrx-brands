@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  api: 'https://khumo-online-store-api.herokuapp.com/api'
+  api: 'http://localhost:3000'
 };
 
 /*

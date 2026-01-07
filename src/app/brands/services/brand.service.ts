@@ -14,22 +14,22 @@ export class BrandService {
   private readonly baseUrl: string = environment.api + "/brands";
 
   createBrand(brand: Brand): Observable<Brand> {
-    return this.http.post<Brand>(`${this.baseUrl}/add`, brand);
+    return this.http.post<Brand>(`${this.baseUrl}`, brand);
   }
 
   getBrands(): Observable<Brand[]> {
-    return this.http.get<Brand[]>(`${this.baseUrl}/get`);
+    return this.http.get<Brand[]>(`${this.baseUrl}`);
   }
 
   getBrandByID(id: string): Observable<Brand> {
-    return this.http.get<Brand>(`${this.baseUrl}/get/${id}`);
+    return this.http.get<Brand>(`${this.baseUrl}/${id}`);
   }
 
   updateBrand(id: string | number, changes: Partial<Brand>): Observable<Brand> {
-    return this.http.put<Brand>(`${this.baseUrl}/update/${id}`, changes);
+    return this.http.put<Brand>(`${this.baseUrl}/${id}`, changes);
   }
 
   deleteBrand(id: string): Observable<string> {
-    return this.http.delete<string>(`${this.baseUrl}/delete/${id}`);
+    return this.http.delete<string>(`${this.baseUrl}/${id}`);
   }
 }

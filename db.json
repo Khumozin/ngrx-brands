@@ -1,0 +1,49 @@
+{
+  "brands": [
+    {
+      "ID": "1",
+      "Name": "Nike",
+      "Description": "Just Do It - Athletic footwear and apparel",
+      "DateCreated": "2024-01-15T10:00:00.000Z",
+      "DateUpdated": "2024-01-15T10:00:00.000Z",
+      "id": "9798"
+    },
+    {
+      "ID": "2",
+      "Name": "Adidas",
+      "Description": "Impossible is Nothing - Sports equipment and clothing",
+      "DateCreated": "2024-01-16T11:30:00.000Z",
+      "DateUpdated": "2024-01-16T11:30:00.000Z",
+      "id": "0beb"
+    },
+    {
+      "ID": "3",
+      "Name": "Apple",
+      "Description": "Think Different - Technology products and services",
+      "DateCreated": "2024-01-17T09:15:00.000Z",
+      "DateUpdated": "2024-01-17T09:15:00.000Z",
+      "id": "cd5f"
+    },
+    {
+      "ID": "4",
+      "Name": "Samsung",
+      "Description": "Do What You Can't - Electronics and technology",
+      "DateCreated": "2024-01-18T14:20:00.000Z",
+      "DateUpdated": "2024-01-18T14:20:00.000Z",
+      "id": "0dcb"
+    },
+    {
+      "ID": "5",
+      "Name": "Coca-Cola",
+      "Description": "Taste the Feeling - Beverages and refreshments",
+      "DateCreated": "2024-01-19T16:45:00.000Z",
+      "DateUpdated": "2024-01-19T16:45:00.000Z",
+      "id": "1639"
+    },
+    {
+      "id": "cdc1",
+      "Name": "test",
+      "Description": "test"
+    }
+  ]
+}
