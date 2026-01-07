@@ -8,12 +8,14 @@ import { BrandService } from '../../services/brand.service';
 import { loadBrand } from '../../store/brand.actions';
 import { BrandState } from '../../store/brand.reducer';
 import { selectedBrand } from '../../store/brand.selectors';
+import { MatButton } from '@angular/material/button';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'app-brand',
     templateUrl: './brand.component.html',
     styleUrls: ['./brand.component.scss'],
-    standalone: false
+    imports: [MatButton, AsyncPipe]
 })
 export class BrandComponent implements OnInit {
 

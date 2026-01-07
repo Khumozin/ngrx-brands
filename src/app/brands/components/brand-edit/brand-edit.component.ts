@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Update } from '@ngrx/entity';
 import { select, Store } from '@ngrx/store';
 import { Subscription } from 'rxjs';
@@ -8,12 +8,14 @@ import { Brand } from '../../models/brand.model';
 import { updateBrand } from '../../store/brand.actions';
 import { BrandState } from '../../store/brand.reducer';
 import { selectedBrand } from '../../store/brand.selectors';
+import { MatFormField, MatLabel, MatInput } from '@angular/material/input';
+import { MatButton } from '@angular/material/button';
 
 @Component({
     selector: 'app-brand-edit',
     templateUrl: './brand-edit.component.html',
     styleUrls: ['./brand-edit.component.scss'],
-    standalone: false
+    imports: [ReactiveFormsModule, MatFormField, MatLabel, MatInput, MatButton]
 })
 export class BrandEditComponent implements OnInit, OnDestroy {
 

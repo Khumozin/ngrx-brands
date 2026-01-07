@@ -20,31 +20,29 @@ import { EffectsModule } from '@ngrx/effects';
 import { BrandEffects } from './store/brand.effects';
 
 @NgModule({
-  declarations: [
-    BrandComponent,
-    BrandAddComponent,
-    BrandEditComponent,
-    BrandListComponent
-  ],
-  imports: [
-    CommonModule,
-    BrandsRoutingModule,
-    ReactiveFormsModule,
-    MatTableModule,
-    MatInputModule,
-    MatFormFieldModule,
-    MatButtonModule,
-    MatProgressSpinnerModule,
-    MatMenuModule,
-    MatSnackBarModule,
-    StoreModule.forFeature(fromBrand.brandsFeatureKey, fromBrand.reducer),
-    EffectsModule.forFeature([BrandEffects])
-  ],
-  exports: [
-    BrandComponent,
-    BrandAddComponent,
-    BrandEditComponent,
-    BrandListComponent
-  ]
+    imports: [
+        CommonModule,
+        BrandsRoutingModule,
+        ReactiveFormsModule,
+        MatTableModule,
+        MatInputModule,
+        MatFormFieldModule,
+        MatButtonModule,
+        MatProgressSpinnerModule,
+        MatMenuModule,
+        MatSnackBarModule,
+        StoreModule.forFeature(fromBrand.brandsFeatureKey, fromBrand.reducer),
+        EffectsModule.forFeature([BrandEffects]),
+        BrandComponent,
+        BrandAddComponent,
+        BrandEditComponent,
+        BrandListComponent
+    ],
+    exports: [
+        BrandComponent,
+        BrandAddComponent,
+        BrandEditComponent,
+        BrandListComponent
+    ]
 })
 export class BrandsModule { }

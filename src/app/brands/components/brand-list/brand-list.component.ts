@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatTable } from '@angular/material/table';
+import { MatTable, MatColumnDef, MatHeaderCellDef, MatHeaderCell, MatCellDef, MatCell, MatHeaderRowDef, MatHeaderRow, MatRowDef, MatRow } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { select, Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
@@ -10,12 +10,14 @@ import { BrandService } from '../../services/brand.service';
 import { deleteBrand, loadBrand, loadBrands } from '../../store/brand.actions';
 import { BrandState } from '../../store/brand.reducer';
 import { selectBrands } from '../../store/brand.selectors';
+import { MatMenuTrigger, MatMenu, MatMenuItem } from '@angular/material/menu';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'app-brand-list',
     templateUrl: './brand-list.component.html',
     styleUrls: ['./brand-list.component.scss'],
-    standalone: false
+    imports: [MatTable, MatColumnDef, MatHeaderCellDef, MatHeaderCell, MatCellDef, MatCell, MatHeaderRowDef, MatHeaderRow, MatRowDef, MatRow, MatMenuTrigger, MatMenu, MatMenuItem, AsyncPipe]
 })
 export class BrandListComponent implements OnInit {
 

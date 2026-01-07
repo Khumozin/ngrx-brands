@@ -1,16 +1,18 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Store } from '@ngrx/store';
 
 import { BrandService } from '../../services/brand.service';
 import { addBrand } from '../../store/brand.actions';
 import { BrandState } from '../../store/brand.reducer';
+import { MatFormField, MatLabel, MatInput } from '@angular/material/input';
+import { MatButton } from '@angular/material/button';
 
 @Component({
     selector: 'app-brand-add',
     templateUrl: './brand-add.component.html',
     styleUrls: ['./brand-add.component.scss'],
-    standalone: false
+    imports: [ReactiveFormsModule, MatFormField, MatLabel, MatInput, MatButton]
 })
 export class BrandAddComponent implements OnInit {
 

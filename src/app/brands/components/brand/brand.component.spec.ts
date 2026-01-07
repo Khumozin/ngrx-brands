@@ -8,8 +8,8 @@ describe('BrandComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ BrandComponent ]
-    })
+    imports: [BrandComponent]
+})
     .compileComponents();
   }));
 

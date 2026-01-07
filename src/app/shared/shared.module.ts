@@ -8,17 +8,15 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 
 
 @NgModule({
-  declarations: [
-    NavbarComponent,
-    HomeComponent
-  ],
-  imports: [
-    CommonModule,
-    MatToolbarModule,
-    MatButtonModule
-  ],
-  exports: [
-    NavbarComponent
-  ]
+    imports: [
+        CommonModule,
+        MatToolbarModule,
+        MatButtonModule,
+        NavbarComponent,
+        HomeComponent
+    ],
+    exports: [
+        NavbarComponent
+    ]
 })
 export class SharedModule { }
