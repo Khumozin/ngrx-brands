@@ -42,6 +42,9 @@
       ],
       "@spartan-ng/helm/sonner": [
         "./libs/ui/sonner/src/index.ts"
+      ],
+      "@spartan-ng/helm/card": [
+        "./libs/ui/card/src/index.ts"
       ]
     }
   },
