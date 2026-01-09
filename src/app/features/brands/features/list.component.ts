@@ -1,20 +1,15 @@
-import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
-import { select, Store } from "@ngrx/store";
-import { BrandState } from "../store/brand.reducer";
-import { deleteBrand, loadBrands } from "../store/brand.actions";
-import { selectBrands, selectedBrand } from "../store/brand.selectors";
-import { AsyncPipe } from "@angular/common";
-import { NgIcon, provideIcons } from "@ng-icons/core";
-import {
-  lucideBadgeCheck,
-  lucideChevronRight,
-  lucideTrash,
-} from "@ng-icons/lucide";
-import { HlmButtonImports } from "@spartan-ng/helm/button";
-import { HlmIconImports } from "@spartan-ng/helm/icon";
-import { HlmItemImports } from "@spartan-ng/helm/item";
-import { Brand } from "../data/brand.model";
-import { Router, RouterLink } from "@angular/router";
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideBadgeCheck, lucideChevronRight, lucideTrash } from '@ng-icons/lucide';
+import { Store } from '@ngrx/store';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmIconImports } from '@spartan-ng/helm/icon';
+import { HlmItemImports } from '@spartan-ng/helm/item';
+
+import { deleteBrand, loadBrands } from '../store/brand.actions';
+import { BrandState } from '../store/brand.reducer';
+import { selectBrands, selectedBrand } from '../store/brand.selectors';
 
 @Component({
   selector: "app-list",

@@ -1,19 +1,16 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  inject,
-} from "@angular/core";
-import { Store } from "@ngrx/store";
-import { BrandState } from "../store/brand.reducer";
-import { addBrand } from "../store/brand.actions";
-import { Brand } from "../data/brand.model";
-import { HlmButtonImports } from "@spartan-ng/helm/button";
-import { HlmInputImports } from "@spartan-ng/helm/input";
-import { HlmFieldImports } from "@spartan-ng/helm/field";
-import { HlmTextareaImports } from "@spartan-ng/helm/textarea";
-import { NonNullableFormBuilder, ReactiveFormsModule } from "@angular/forms";
-import { RouterLink } from "@angular/router";
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { Store } from '@ngrx/store';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmCardImports } from '@spartan-ng/helm/card';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmInputImports } from '@spartan-ng/helm/input';
+import { HlmTextareaImports } from '@spartan-ng/helm/textarea';
+
+import { Brand } from '../data/brand.model';
+import { addBrand } from '../store/brand.actions';
+import { BrandState } from '../store/brand.reducer';
 
 @Component({
   selector: "app-add",
@@ -22,45 +19,50 @@ import { RouterLink } from "@angular/router";
     HlmInputImports,
     HlmTextareaImports,
     HlmFieldImports,
+    HlmCardImports,
     ReactiveFormsModule,
     RouterLink,
   ],
   template: `
-    <form [formGroup]="form" (ngSubmit)="saveBrand()">
-      <div hlmFieldGroup>
-        <fieldset hlmFieldSet>
-          <legend hlmFieldLegend>Brand</legend>
-          <p hlmFieldDescription>Add a new brand</p>
-
+    <section class="w-full max-w-sm" hlmCard>
+      <div hlmCardContent>
+        <form [formGroup]="form" (ngSubmit)="saveBrand()">
           <div hlmFieldGroup>
-            <div hlmField>
-              <label hlmFieldLabel for="name">Name</label>
-              <input
-                hlmInput
-                placeholder="Nike"
-                id="name"
-                formControlName="name"
-              />
-            </div>
-            <div hlmField>
-              <label hlmFieldLabel for="description">Description</label>
-              <textarea
-                hlmTextarea
-                class="resize-none"
-                id="description"
-                formControlName="description"
-              ></textarea>
+            <fieldset hlmFieldSet>
+              <legend hlmFieldLegend>Brand</legend>
+              <p hlmFieldDescription>Add a new brand</p>
+
+              <div hlmFieldGroup>
+                <div hlmField>
+                  <label hlmFieldLabel for="name">Name</label>
+                  <input
+                    hlmInput
+                    placeholder="Nike"
+                    id="name"
+                    formControlName="name"
+                  />
+                </div>
+                <div hlmField>
+                  <label hlmFieldLabel for="description">Description</label>
+                  <textarea
+                    hlmTextarea
+                    class="resize-none"
+                    id="description"
+                    formControlName="description"
+                  ></textarea>
+                </div>
+              </div>
+            </fieldset>
+            <div hlmField orientation="horizontal">
+              <button hlmBtn type="submit">Submit</button>
+              <button hlmBtn variant="outline" type="button" routerLink="/">
+                Cancel
+              </button>
             </div>
           </div>
-        </fieldset>
-        <div hlmField orientation="horizontal">
-          <button hlmBtn type="submit">Submit</button>
-          <button hlmBtn variant="outline" type="button" routerLink="/">
-            Cancel
-          </button>
-        </div>
+        </form>
       </div>
-    </form>
+    </section>
   `,
   styles: ``,
   host: {

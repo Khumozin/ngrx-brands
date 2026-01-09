@@ -1,24 +1,18 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  effect,
-  inject,
-  input,
-  OnInit,
-} from "@angular/core";
-import { select, Store } from "@ngrx/store";
-import { BrandState } from "../store/brand.reducer";
-import { selectedBrand } from "../store/brand.selectors";
-import { loadBrand, updateBrand } from "../store/brand.actions";
-import { Update } from "@ngrx/entity";
-import { Brand } from "../data/brand.model";
-import { NonNullableFormBuilder, ReactiveFormsModule } from "@angular/forms";
-import { HlmButtonImports } from "@spartan-ng/helm/button";
-import { HlmFieldImports } from "@spartan-ng/helm/field";
-import { HlmInputImports } from "@spartan-ng/helm/input";
-import { HlmTextareaImports } from "@spartan-ng/helm/textarea";
-import { RouterLink } from "@angular/router";
+import { ChangeDetectionStrategy, Component, effect, inject, input } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { Update } from '@ngrx/entity';
+import { Store } from '@ngrx/store';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmCardImports } from '@spartan-ng/helm/card';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmInputImports } from '@spartan-ng/helm/input';
+import { HlmTextareaImports } from '@spartan-ng/helm/textarea';
+
+import { Brand } from '../data/brand.model';
+import { loadBrand, updateBrand } from '../store/brand.actions';
+import { BrandState } from '../store/brand.reducer';
+import { selectedBrand } from '../store/brand.selectors';
 
 @Component({
   selector: "app-edit",
@@ -27,45 +21,50 @@ import { RouterLink } from "@angular/router";
     HlmInputImports,
     HlmTextareaImports,
     HlmFieldImports,
+    HlmCardImports,
     ReactiveFormsModule,
     RouterLink,
   ],
   template: `
-    <form [formGroup]="form" (ngSubmit)="saveBrand()">
-      <div hlmFieldGroup>
-        <fieldset hlmFieldSet>
-          <legend hlmFieldLegend>Brand</legend>
-          <p hlmFieldDescription>Update an existing brand</p>
-
+    <section class="w-full max-w-sm" hlmCard>
+      <div hlmCardContent>
+        <form [formGroup]="form" (ngSubmit)="saveBrand()">
           <div hlmFieldGroup>
-            <div hlmField>
-              <label hlmFieldLabel for="name">Name</label>
-              <input
-                hlmInput
-                placeholder="Nike"
-                id="name"
-                formControlName="name"
-              />
-            </div>
-            <div hlmField>
-              <label hlmFieldLabel for="description">Description</label>
-              <textarea
-                hlmTextarea
-                class="resize-none"
-                id="description"
-                formControlName="description"
-              ></textarea>
+            <fieldset hlmFieldSet>
+              <legend hlmFieldLegend>Brand</legend>
+              <p hlmFieldDescription>Update an existing brand</p>
+
+              <div hlmFieldGroup>
+                <div hlmField>
+                  <label hlmFieldLabel for="name">Name</label>
+                  <input
+                    hlmInput
+                    placeholder="Nike"
+                    id="name"
+                    formControlName="name"
+                  />
+                </div>
+                <div hlmField>
+                  <label hlmFieldLabel for="description">Description</label>
+                  <textarea
+                    hlmTextarea
+                    class="resize-none"
+                    id="description"
+                    formControlName="description"
+                  ></textarea>
+                </div>
+              </div>
+            </fieldset>
+            <div hlmField orientation="horizontal">
+              <button hlmBtn type="submit">Submit</button>
+              <button hlmBtn variant="outline" type="button" routerLink="/">
+                Cancel
+              </button>
             </div>
           </div>
-        </fieldset>
-        <div hlmField orientation="horizontal">
-          <button hlmBtn type="submit">Submit</button>
-          <button hlmBtn variant="outline" type="button" routerLink="/">
-            Cancel
-          </button>
-        </div>
+        </form>
       </div>
-    </form>
+    </section>
   `,
   styles: ``,
   host: {
