@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, input } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Update } from '@ngrx/entity';
@@ -8,6 +9,7 @@ import { HlmCardImports } from '@spartan-ng/helm/card';
 import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmInputImports } from '@spartan-ng/helm/input';
 import { HlmTextareaImports } from '@spartan-ng/helm/textarea';
+import { filter } from 'rxjs';
 
 import { Brand } from '../data/brand.model';
 import { loadBrand, updateBrand } from '../store/brand.actions';
@@ -73,12 +75,11 @@ import { selectedBrand } from '../store/brand.selectors';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class EditComponent {
-  private store = inject<Store<BrandState>>(Store);
-  private fb = inject(NonNullableFormBuilder);
+  private readonly store = inject<Store<BrandState>>(Store);
+  private readonly fb = inject(NonNullableFormBuilder);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly id = input.required<string>();
-
-  private readonly brand = this.store.selectSignal(selectedBrand);
 
   form = this.fb.group({
     id: "",
@@ -91,13 +92,15 @@ export default class EditComponent {
   constructor() {
     this.store.dispatch(() => loadBrand({ id: this.id() }));
 
-    effect(() => {
-      const brand = this.brand();
-
-      if (brand) {
-        this.form.patchValue(brand);
-      }
-    });
+    this.store
+      .select(selectedBrand)
+      .pipe(
+        filter((brand): brand is Brand => !!brand),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((brand) => {
+        this.form.patchValue(brand, { emitEvent: false });
+      });
   }
 
   saveBrand(): void {
