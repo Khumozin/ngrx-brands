@@ -1,0 +1,46 @@
+{
+  "brands": [
+    {
+      "id": "2",
+      "name": "Apple",
+      "description": "Technology company known for innovative consumer electronics and software",
+      "dateCreated": "2024-01-16T09:30:00.000Z",
+      "dateUpdated": "2024-01-16T09:30:00.000Z"
+    },
+    {
+      "id": "3",
+      "name": "Coca-Cola",
+      "description": "World's largest beverage company, famous for soft drinks and refreshments",
+      "dateCreated": "2024-01-17T11:15:00.000Z",
+      "dateUpdated": "2024-01-17T11:15:00.000Z"
+    },
+    {
+      "id": "4",
+      "name": "Samsung",
+      "description": "Multinational conglomerate specializing in electronics and technology",
+      "dateCreated": "2024-01-18T14:20:00.000Z",
+      "dateUpdated": "2024-01-18T14:20:00.000Z"
+    },
+    {
+      "id": "5",
+      "name": "Amazon",
+      "description": "E-commerce and cloud computing giant with global marketplace presence",
+      "dateCreated": "2024-01-19T08:45:00.000Z",
+      "dateUpdated": "2024-01-19T08:45:00.000Z"
+    },
+    {
+      "id": "7",
+      "name": "Toyota",
+      "description": "Japanese automotive manufacturer known for reliable vehicles",
+      "dateCreated": "2024-01-21T13:00:00.000Z",
+      "dateUpdated": "2024-01-21T13:00:00.000Z"
+    },
+    {
+      "id": "8",
+      "name": "Mercedes-Benz",
+      "description": "Luxury automotive brand renowned for premium vehicles and engineering",
+      "dateCreated": "2024-01-22T15:45:00.000Z",
+      "dateUpdated": "2024-01-22T15:45:00.000Z"
+    }
+  ]
+}

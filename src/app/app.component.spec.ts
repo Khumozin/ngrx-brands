@@ -2,6 +2,7 @@ import { RouterModule } from '@angular/router';
 import { TestBed, waitForAsync } from '@angular/core/testing';
 
 import { AppComponent } from './app.component';
+import { describe, beforeEach, it, expect } from 'vitest';
 
 describe('AppComponent', () => {
   beforeEach(waitForAsync(() => {
@@ -19,9 +20,9 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have as title 'NgRxBrands'`, () => {
+  it(`should have as title 'ngrx-brands'`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('NgRxBrands');
+    expect(app.title).toEqual('ngrx-brands');
   });
 });
