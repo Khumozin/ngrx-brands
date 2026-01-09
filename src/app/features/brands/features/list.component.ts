@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideBadgeCheck, lucideChevronRight, lucideTrash } from '@ng-icons/lucide';
 import { Store } from '@ngrx/store';
@@ -9,7 +9,7 @@ import { HlmItemImports } from '@spartan-ng/helm/item';
 
 import { deleteBrand, loadBrands } from '../store/brand.actions';
 import { BrandState } from '../store/brand.reducer';
-import { selectBrands, selectedBrand } from '../store/brand.selectors';
+import { selectBrands } from '../store/brand.selectors';
 
 @Component({
   selector: "app-list",
@@ -19,6 +19,7 @@ import { selectBrands, selectedBrand } from '../store/brand.selectors';
     NgIcon,
     HlmIconImports,
     RouterLink,
+    RouterLinkActive,
   ],
   providers: [
     provideIcons({ lucideBadgeCheck, lucideChevronRight, lucideTrash }),
@@ -29,9 +30,16 @@ import { selectBrands, selectedBrand } from '../store/brand.selectors';
     </button>
 
     @for (brand of brands(); track brand.id) {
-    <div hlmItem variant="outline" size="sm">
+    <div
+      hlmItem
+      variant="outline"
+      size="sm"
+      [routerLink]="['/', { outlets: { content: ['edit', brand.id] } }]"
+      routerLinkActive="selected-brand"
+      #rla="routerLinkActive"
+    >
       <div hlmItemMedia>
-        @if (brand.id === selectedBrand()?.id) {
+        @if (rla.isActive) {
         <ng-icon hlm name="lucideBadgeCheck" size="20px" />
         }
       </div>
@@ -43,7 +51,7 @@ import { selectBrands, selectedBrand } from '../store/brand.selectors';
           hlmBtn
           variant="outline"
           size="sm"
-          (click)="deleteBrand(brand.id)"
+          (click)="deleteBrand(brand.id); $event.stopPropagation()"
         >
           <ng-icon hlm name="lucideTrash" size="sm" />
         </button>
@@ -52,7 +60,6 @@ import { selectBrands, selectedBrand } from '../store/brand.selectors';
           hlmBtn
           variant="outline"
           size="sm"
-          [routerLink]="['/', { outlets: { content: ['edit', brand.id] } }]"
         >
           <ng-icon hlm name="lucideChevronRight" size="sm" />
         </button>
@@ -70,7 +77,6 @@ export default class ListComponent {
   private readonly store = inject<Store<BrandState>>(Store);
 
   protected readonly brands = this.store.selectSignal(selectBrands);
-  protected readonly selectedBrand = this.store.selectSignal(selectedBrand);
 
   constructor() {
     this.store.dispatch(loadBrands());
