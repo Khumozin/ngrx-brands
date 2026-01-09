@@ -1,13 +1,20 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { NavbarComponent } from './shared/components/navbar/navbar.component';
+import { Component } from "@angular/core";
+import { RouterOutlet } from "@angular/router";
+import NavbarComponent from "./core/ui/navbar.component";
+import { HlmToasterImports } from "@spartan-ng/helm/sonner";
 
 @Component({
-    selector: 'app-root',
-    templateUrl: './app.component.html',
-    styleUrls: ['./app.component.scss'],
-    imports: [RouterOutlet, NavbarComponent]
+  selector: "app-root",
+  template: `
+    <app-navbar />
+    <hlm-toaster />
+    <div class="w-full h-svh">
+      <router-outlet />
+    </div>
+  `,
+  styles: [],
+  imports: [RouterOutlet, NavbarComponent, HlmToasterImports],
 })
 export class AppComponent {
-  title = 'NgRxBrands';
+  title = "ngrx-brands";
 }

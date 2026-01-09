@@ -1,0 +1,14 @@
+import { describe, it, expect } from 'vitest';
+import { reducer, initialState } from './brand.reducer';
+
+describe('Brand Reducer', () => {
+  describe('unknown action', () => {
+    it('should return the previous state', () => {
+      const action = {} as any;
+
+      const result = reducer(initialState, action);
+
+      expect(result).toBe(initialState);
+    });
+  });
+});
